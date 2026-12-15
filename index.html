@@ -1,0 +1,744 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebGIS | Keterjangkauan Fasilitas Kesehatan Tarakan</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #080f1e;
+            --sidebar: #101a2d;
+            --card: #16243a;
+            --border: rgba(148, 163, 184, 0.13);
+            --blue: #3b82f6;
+            --cyan: #22d3ee;
+            --green: #22c55e;
+            --red: #f87171;
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* HEADER */
+
+        header {
+            height: 82px;
+            padding: 0 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(105deg, #132c57, #101a2d 65%, #0c1729);
+            border-bottom: 1px solid var(--border);
+            position: relative;
+            z-index: 10;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .brand-icon {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 13px;
+            background: linear-gradient(135deg, #2563eb, #06b6d4);
+            box-shadow: 0 5px 20px rgba(37, 99, 235, 0.3);
+            font-size: 20px;
+        }
+
+        .brand h1 {
+            font-size: 16px;
+            font-weight: 800;
+            letter-spacing: -0.4px;
+        }
+
+        .brand p {
+            margin-top: 5px;
+            color: #9aabc2;
+            font-size: 11px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .location-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(59, 130, 246, 0.12);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            padding: 10px 15px;
+            border-radius: 9px;
+            font-size: 11px;
+            font-weight: 600;
+            color: #bfdbfe;
+        }
+
+        .location-badge i {
+            color: var(--cyan);
+        }
+
+        .author {
+            color: var(--muted);
+            font-size: 11px;
+            border-left: 1px solid var(--border);
+            padding-left: 15px;
+        }
+
+        /* MAIN LAYOUT */
+
+        .main-container {
+            height: calc(100vh - 82px);
+            display: flex;
+            padding: 17px;
+            gap: 17px;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 340px;
+            min-width: 340px;
+            background: var(--sidebar);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .sidebar::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 10px;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 13px;
+        }
+
+        .section-heading i {
+            color: var(--cyan);
+            font-size: 13px;
+        }
+
+        .section-title {
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: #a8b8ce;
+        }
+
+        .section-number {
+            margin-left: auto;
+            font-size: 10px;
+            color: #64748b;
+        }
+
+        /* STATISTICS */
+
+        .stats-container {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        .stat-card {
+            position: relative;
+            overflow: hidden;
+            padding: 15px;
+            background: linear-gradient(120deg, #192941, #142238);
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            transition: 0.25s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(59, 130, 246, 0.4);
+        }
+
+        .stat-card::after {
+            content: "";
+            position: absolute;
+            width: 85px;
+            height: 85px;
+            right: -25px;
+            top: -30px;
+            border-radius: 50%;
+            background: var(--accent);
+            opacity: 0.06;
+        }
+
+        .stat-card.blue {
+            --accent: #60a5fa;
+            border-left: 3px solid #3b82f6;
+        }
+
+        .stat-card.green {
+            --accent: #4ade80;
+            border-left: 3px solid #22c55e;
+        }
+
+        .stat-card.red {
+            --accent: #f87171;
+            border-left: 3px solid #ef4444;
+        }
+
+        .stat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .stat-label {
+            font-size: 10px;
+            font-weight: 600;
+            color: #b3c1d4;
+        }
+
+        .stat-icon {
+            width: 29px;
+            height: 29px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.06);
+            color: var(--accent);
+            font-size: 12px;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin: 9px 0 5px;
+        }
+
+        .blue .stat-value { color: #60a5fa; }
+        .green .stat-value { color: #4ade80; }
+        .red .stat-value { color: #f87171; }
+
+        .stat-sub {
+            font-size: 10px;
+            color: #8394aa;
+        }
+
+        /* PROGRESS */
+
+        .progress-section {
+            margin-top: 12px;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 10px;
+            color: #a5b4c8;
+            margin-bottom: 7px;
+        }
+
+        .progress-track {
+            height: 5px;
+            background: #26364c;
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+        }
+
+        .progress-green {
+            width: 1.6%;
+            min-width: 3px;
+            background: #22c55e;
+        }
+
+        .progress-red {
+            flex: 1;
+            background: #ef4444;
+        }
+
+        /* LEGEND */
+
+        .legend-container {
+            background: #142238;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 15px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            margin-bottom: 15px;
+            font-size: 10px;
+            color: #cbd5e1;
+        }
+
+        .legend-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .color-box {
+            width: 13px;
+            height: 13px;
+            flex-shrink: 0;
+            border-radius: 4px;
+        }
+
+        .legend-green {
+            background: rgba(34, 197, 94, 0.5);
+            border: 1px solid #22c55e;
+        }
+
+        .legend-red {
+            background: #ef4444;
+        }
+
+        .legend-yellow {
+            background: transparent;
+            border: 2px solid #eab308;
+        }
+
+        /* INFORMATION */
+
+        .info-card {
+            padding: 14px;
+            background: rgba(34, 211, 238, 0.045);
+            border: 1px solid rgba(34, 211, 238, 0.13);
+            border-radius: 10px;
+        }
+
+        .info-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 10px;
+            font-weight: 700;
+            color: #67e8f9;
+            margin-bottom: 11px;
+        }
+
+        .info-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            margin-bottom: 9px;
+            font-size: 10px;
+            color: #9eafc4;
+            line-height: 1.6;
+        }
+
+        .info-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-row i {
+            width: 13px;
+            margin-top: 3px;
+            color: #38bdf8;
+        }
+
+        /* FOOTER */
+
+        .footer-note {
+            margin-top: auto;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+            color: #718198;
+            font-size: 9px;
+            line-height: 1.7;
+        }
+
+        .footer-note strong {
+            color: #a8b8ce;
+        }
+
+        .footer-status {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            margin-top: 9px;
+            color: #4ade80;
+            font-weight: 600;
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 8px #22c55e;
+        }
+
+        /* MAP */
+
+        .map-wrapper {
+            flex: 1;
+            min-width: 0;
+            position: relative;
+            background: #111827;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+
+        .map-label {
+    position: absolute;
+    top: 15px;
+    left: 65px;
+    z-index: 5;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 10px 14px;
+            border-radius: 9px;
+            background: rgba(15, 23, 42, 0.92);
+            border: 1px solid rgba(255,255,255,0.12);
+            backdrop-filter: blur(10px);
+            pointer-events: none;
+        }
+
+        .map-label i {
+            color: var(--cyan);
+        }
+
+        .map-label span {
+            font-size: 10px;
+            font-weight: 700;
+            color: #e2e8f0;
+        }
+
+        .map-label small {
+            display: block;
+            margin-top: 3px;
+            color: #94a3b8;
+            font-size: 9px;
+            font-weight: 400;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 950px) {
+            body {
+                overflow: auto;
+            }
+
+            header {
+                padding: 15px 20px;
+                height: auto;
+                min-height: 75px;
+            }
+
+            .brand h1 {
+                font-size: 13px;
+            }
+
+            .main-container {
+                height: auto;
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                min-width: 0;
+            }
+
+            .map-wrapper {
+                height: 70vh;
+                min-height: 450px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            header {
+                align-items: flex-start;
+                gap: 12px;
+                flex-direction: column;
+            }
+
+            .header-right {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .main-container {
+                padding: 10px;
+                gap: 10px;
+            }
+
+            .sidebar {
+                padding: 16px;
+            }
+
+            .map-wrapper {
+                height: 65vh;
+                min-height: 380px;
+            }
+
+            .stat-value {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-map-location-dot"></i>
+            </div>
+
+            <div>
+                <h1>WebGIS Analisis Keterjangkauan Fasilitas Kesehatan</h1>
+                <p>Kota Tarakan, Kalimantan Utara · Spatial Analysis Dashboard</p>
+            </div>
+        </div>
+
+        <div class="header-right">
+            <div class="location-badge">
+                <i class="fa-solid fa-location-dot"></i>
+                KOTA TARAKAN
+            </div>
+
+            <div class="author">
+                Rangga Saputra<br>
+                <strong>Teknik Komputer</strong>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN -->
+    <div class="main-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <!-- STATISTICS -->
+            <section>
+                <div class="section-heading">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <div class="section-title">Statistik Analisis</div>
+                    <div class="section-number">01 / 03</div>
+                </div>
+
+                <div class="stats-container">
+
+                    <div class="stat-card blue">
+                        <div class="stat-top">
+                            <div class="stat-label">Total Luas Permukiman</div>
+                            <div class="stat-icon">
+                                <i class="fa-solid fa-city"></i>
+                            </div>
+                        </div>
+
+                        <div class="stat-value">22.277.105 <small style="font-size:11px">m²</small></div>
+                        <div class="stat-sub">
+                            <i class="fa-solid fa-ruler-combined"></i>
+                            Setara dengan ± 2.227,71 Hektar
+                        </div>
+                    </div>
+
+                    <div class="stat-card green">
+                        <div class="stat-top">
+                            <div class="stat-label">Permukiman Terjangkau</div>
+                            <div class="stat-icon">
+                                <i class="fa-solid fa-hospital"></i>
+                            </div>
+                        </div>
+
+                        <div class="stat-value">1,6%</div>
+                        <div class="stat-sub">
+                            Luas: 350.354 m² (± 35,04 Hektar)
+                        </div>
+                    </div>
+
+                    <div class="stat-card red">
+                        <div class="stat-top">
+                            <div class="stat-label">Area Blind Spot</div>
+                            <div class="stat-icon">
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+                            </div>
+                        </div>
+
+                        <div class="stat-value">98,4%</div>
+                        <div class="stat-sub">
+                            Luas: 21.926.751 m² (± 2.192,68 Hektar)
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="progress-section">
+                    <div class="progress-label">
+                        <span>Distribusi Keterjangkauan</span>
+                        <span>100%</span>
+                    </div>
+
+                    <div class="progress-track">
+                        <div class="progress-green"></div>
+                        <div class="progress-red"></div>
+                    </div>
+
+                    <div class="progress-label" style="margin-top:7px; margin-bottom:0">
+                        <span style="color:#4ade80">● Terjangkau 1,6%</span>
+                        <span style="color:#f87171">● Blind Spot 98,4%</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- LEGEND -->
+            <section>
+                <div class="section-heading">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <div class="section-title">Legenda Peta</div>
+                    <div class="section-number">02 / 03</div>
+                </div>
+
+                <div class="legend-container">
+
+                    <div class="legend-item">
+                        <div class="color-box legend-green"></div>
+                        <span>Radius Jangkauan Faskes (1,5 km)</span>
+                    </div>
+
+                    <div class="legend-item">
+                        <div class="color-box legend-red"></div>
+                        <span>Permukiman Luar Jangkauan (Blind Spot)</span>
+                    </div>
+
+                    <div class="legend-item">
+                        <div class="color-box legend-yellow"></div>
+                        <span>Batas Administrasi Kecamatan</span>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- ANALYSIS INFORMATION -->
+            <section>
+                <div class="section-heading">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <div class="section-title">Informasi Analisis</div>
+                    <div class="section-number">03 / 03</div>
+                </div>
+
+                <div class="info-card">
+
+                    <div class="info-title">
+                        <i class="fa-solid fa-crosshairs"></i>
+                        METODE SPATIAL BUFFER
+                    </div>
+
+                    <div class="info-row">
+                        <i class="fa-solid fa-circle-dot"></i>
+                        <span>Radius analisis jangkauan fasilitas kesehatan sebesar 1,5 kilometer.</span>
+                    </div>
+
+                    <div class="info-row">
+                        <i class="fa-solid fa-house"></i>
+                        <span>Identifikasi permukiman berdasarkan area yang berada di dalam dan di luar jangkauan buffer.</span>
+                    </div>
+
+                    <div class="info-row">
+                        <i class="fa-solid fa-mouse-pointer"></i>
+                        <span>Klik objek pada peta untuk melihat informasi atribut secara detail.</span>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- FOOTER -->
+            <div class="footer-note">
+
+                <strong><i class="fa-solid fa-database"></i> SUMBER DATA</strong>
+                <p>
+                    Peta RBI Skala 1:50.000 (BIG) dan Google Satellite XYZ Tiles.
+                </p>
+
+                <p style="margin-top:8px">
+                    <strong><i class="fa-solid fa-globe"></i> SISTEM KOORDINAT</strong><br>
+                    WGS 84 / UTM Zone 50N (EPSG:32650)
+                </p>
+
+                <div class="footer-status">
+                    <span class="status-dot"></span>
+                    Spatial Analysis Dashboard
+                </div>
+
+            </div>
+
+        </aside>
+
+        <!-- MAP -->
+        <main class="map-wrapper">
+
+            <div class="map-label">
+                <i class="fa-solid fa-map"></i>
+                <div>
+                    <span>PETA INTERAKTIF KOTA TARAKAN</span>
+                    <small>Analisis Jangkauan Fasilitas Kesehatan</small>
+                </div>
+            </div>
+
+            <iframe
+    src="./map.html"
+    title="Peta Interaktif Analisis Keterjangkauan Fasilitas Kesehatan"
+    loading="eager">
+</iframe>
+
+        </main>
+
+    </div>
+
+</body>
+</html>
